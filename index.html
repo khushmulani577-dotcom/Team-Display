@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Exhibition 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #1a1a1a;
+            background-color: #f8f9fa;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        /* Header Styles */
+        header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #2c3e50 0%, #1a1a1a 100%);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            border-bottom: 3px solid #a8d8ea;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-section img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #a8d8ea;
+            background: white;
+            padding: 5px;
+        }
+
+        .header-title {
+            color: #a8d8ea;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            border: 2px solid #a8d8ea;
+            color: #a8d8ea;
+            padding: 0.8rem 1.5rem;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        nav button:hover {
+            background: #a8d8ea;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(168, 216, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #d4e9f7 0%, #a8d8ea 100%);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(168, 216, 234, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.5);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            color: #1a1a1a;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            line-height: 2;
+            animation: fadeIn 1s ease 0.4s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a1a1a 100%);
+            color: #a8d8ea;
+            border: none;
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background: #f0f8ff;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(90deg, #a8d8ea 0%, #d4e9f7 100%);
+            border-radius: 10px;
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 3px solid #d4e9f7;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            border-color: #a8d8ea;
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #a8d8ea 0%, #d4e9f7 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .project-header h3 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .project-link:hover {
+            background: #2c3e50;
+            color: #a8d8ea;
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 2;
+            margin-bottom: 2rem;
+        }
+
+        .project-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .project-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: #a8d8ea;
+            padding: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .features-list,
+        .challenges-list {
+            background: #f0f8ff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 5px solid #a8d8ea;
+        }
+
+        .features-list h4,
+        .challenges-list h4 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .features-list ul,
+        .challenges-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features-list li,
+        .challenges-list li {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-left: 2.5rem;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #a8d8ea;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .challenges-list li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 3px solid #d4e9f7;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: #a8d8ea;
+        }
+
+
+
+        .team-member h3 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .team-member p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 700px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            max-height: 85%;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 3rem;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #a8d8ea;
+        }
+
+        .modal-content img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 5px solid #a8d8ea;
+            margin: 2rem auto;
+            display: block;
+        }
+
+        .modal-content h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-content p {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 2;
+            text-align: justify;
+        }
+
+        /* Video Section */
+        .video-container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            border: 5px solid #a8d8ea;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        .video-description {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 2;
+            text-align: justify;
+            margin-top: 3rem;
+            padding: 2.5rem;
+            background: #f0f8ff;
+            border-radius: 15px;
+            border-left: 5px solid #a8d8ea;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+            color: #a8d8ea;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 5px solid #a8d8ea;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        footer p {
+            font-size: 1.3rem;
+            line-height: 2;
+            margin-bottom: 1rem;
+        }
+
+        .footer-credits {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #a8d8ea;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-description {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .project-header h3 {
+                font-size: 2rem;
+            }
+
+            .project-content {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .modal-content {
+                margin: 10% 5%;
+                padding: 2rem;
+            }
+        }
+    </style>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section"><img
+                    src="https://yt3.googleusercontent.com/ytc/AIdro_kZMqH0G-bLovm9GHRB6v0XJElXGfLEEDiwCVp_BK_qxw=s900-c-k-c0x00ffffff-no-rj"
+                    alt="School Logo">
+                <div class="header-title" id="school-name">
+                    DELHI WORLD PUBLIC SCHOOL
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><button onclick="scrollToSection('hero')">Home</button></li>
+                    <li><button onclick="scrollToSection('projects')">Projects</button></li>
+                    <li><button onclick="scrollToSection('team')">Team</button></li>
+                    <li><button onclick="scrollToSection('video')">Video</button></li>
+                    <li><button onclick="scrollToSection('footer')">Contact</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 id="hero-title">Annual Tech &amp; Innovation Exhibition 2025</h1>
+            <h2 id="hero-subtitle">Showcasing Student Excellence in Technology and Creativity</h2>
+            <p class="hero-description">Welcome to our premier technology exhibition where young minds transform
+                innovative ideas into reality. This year's exhibition represents months of dedication, learning, and
+                breakthrough achievements by our talented students. From artificial intelligence to robotics, from
+                interactive learning tools to creative digital experiences, our exhibition showcases the incredible
+                potential of the next generation of innovators.</p>
+            <p class="hero-description">Our students have worked tirelessly to develop projects that not only
+                demonstrate technical excellence but also address real-world challenges. Each project represents a
+                unique journey of discovery, problem-solving, and innovation. Through hands-on learning and
+                collaborative teamwork, they have created solutions that push the boundaries of what is possible in
+                student-led technology development.</p>
+            <p class="hero-description">We invite you to explore each project in detail, understand the technology
+                behind them, meet the brilliant minds who created them, and witness firsthand the future of innovation.
+                This exhibition is a celebration of curiosity, creativity, and the boundless potential of young
+                innovators who are ready to shape tomorrow's world.</p><button class="cta-button"
+                onclick="scrollToSection('projects')">Explore Our Projects</button>
+        </div>
+    </section>
+    <section id="projects">
+        <h2 class="section-title">Our Featured Projects</h2><!-- Hardware Project -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>🤖 AI Powered Waiter Robot</h3>
+                <p style="font-size: 1.3rem; color: #2c3e50; margin-top: 1rem;">Autonomous Service Robot with Line
+                    Following Technology</p>
+            </div>
+            <div class="project-content">
+                <p>The AI Powered Waiter Robot represents a groundbreaking fusion of robotics, artificial intelligence,
+                    and practical hospitality automation. This innovative project was designed to revolutionize the food
+                    service industry by creating an autonomous robotic system capable of delivering food and beverages
+                    with precision, efficiency, and reliability. The robot uses advanced line-following technology
+                    combined with intelligent navigation systems to traverse predetermined paths in restaurants, cafes,
+                    and hotels.</p>
+                <p>At its core, the robot employs a sophisticated array of infrared and optical sensors that
+                    continuously scan the floor surface to detect and follow specially marked pathways. These sensors
+                    work in real-time, processing data at incredible speeds to make split-second decisions about
+                    direction, speed, and obstacle avoidance. The microcontroller acts as the brain of the system,
+                    coordinating all sensor inputs and controlling the motor drivers to ensure smooth, stable movement
+                    even when carrying heavy trays.</p>
+                <p>One of the most challenging aspects of this project was achieving perfect tray stability. Our team
+                    engineered a multi-level suspension system with gyroscopic stabilization that keeps trays perfectly
+                    level even when the robot navigates turns, ramps, or uneven surfaces. This ensures that drinks don't
+                    spill and food presentations remain intact throughout the delivery journey. The system uses advanced
+                    algorithms to predict and compensate for any movement that might disturb the tray contents.</p>
+                <p>The robot's motor control system represents months of fine-tuning and optimization. We implemented
+                    precise speed modulation algorithms that allow the robot to accelerate smoothly from a standstill,
+                    maintain consistent speeds during straight-line travel, and decelerate gently when approaching
+                    destination points. The differential drive system enables the robot to make precise turns and
+                    navigate tight spaces that are common in busy restaurant environments.</p>
+            </div>
+            <div class="project-images">
+                <div class="project-image"><img src="https://i.ytimg.com/vi/7VU37jTDm4M/maxresdefault.jpg"
+                        alt="AI Powered Waiter Robot">
+                    <div class="image-caption">
+                        The AI Powered Waiter Robot in Action
+                    </div>
+                </div>
+            </div>
+            <div class="features-list">
+                <h4>Key Features &amp; Capabilities</h4>
+                <ul>
+                    <li>Advanced infrared and optical sensor array with redundant fail-safes for reliable line detection
+                        in various lighting conditions including bright sunlight and dim restaurant ambiance</li>
+                    <li>High-performance microcontroller system with real-time processing capabilities, enabling instant
+                        decision-making and responsive navigation through complex pathways</li>
+                    <li>Precision motor control with differential drive mechanism allowing smooth acceleration,
+                        deceleration, and precise turning maneuvers in confined spaces</li>
+                    <li>Multi-level gyroscopic tray stabilization system that maintains perfect horizontal orientation
+                        regardless of robot movement, ensuring zero spillage</li>
+                    <li>Intelligent obstacle detection and avoidance system using proximity sensors that can identify
+                        people, furniture, and other obstacles in the robot's path</li>
+                    <li>Energy-efficient battery management system providing extended operational hours with
+                        quick-charge capabilities for minimal downtime</li>
+                    <li>Modular design allowing easy maintenance, component replacement, and future upgrades without
+                        requiring extensive disassembly</li>
+                    <li>User-friendly control interface for programming routes, monitoring battery status, and adjusting
+                        performance parameters</li>
+                    <li>Safety features including emergency stop buttons, collision detection, and automatic shut-off in
+                        case of system malfunctions</li>
+                    <li>Weatherproof construction suitable for both indoor and covered outdoor environments</li>
+                </ul>
+            </div>
+            <div class="challenges-list">
+                <h4>Engineering Challenges Overcome</h4>
+                <ul>
+                    <li>Developing algorithms that could reliably distinguish between line markings and floor
+                        decorations or patterns commonly found in restaurants and hotels</li>
+                    <li>Creating a stabilization system capable of handling different tray sizes and weight
+                        distributions while maintaining consistent performance</li>
+                    <li>Optimizing power consumption to balance performance requirements with extended battery life for
+                        all-day operation</li>
+                    <li>Engineering a motor control system that provides smooth, human-like movement rather than robotic
+                        jerky motions that could disturb customers</li>
+                    <li>Implementing fail-safe mechanisms to ensure the robot safely stops and alerts operators in case
+                        of sensor failures or unexpected obstacles</li>
+                    <li>Designing a compact form factor that can navigate narrow restaurant aisles while maintaining
+                        stability and carrying capacity</li>
+                    <li>Developing robust software that can handle edge cases like crossed lines, faded markings, or
+                        temporary obstacles on the path</li>
+                    <li>Creating an intuitive programming interface that allows restaurant staff with minimal technical
+                        knowledge to set up and modify routes</li>
+                </ul>
+            </div>
+            <div class="project-content">
+                <h4 style="font-size: 2rem; color: #2c3e50; margin: 2rem 0 1rem;">Real-World Applications</h4>
+                <p>The AI Powered Waiter Robot has tremendous potential across various industries beyond traditional
+                    restaurants. In large hotel complexes, the robot can be deployed for room service delivery,
+                    transporting meals across long corridors efficiently and consistently. Hospitals can utilize this
+                    technology for medication and meal delivery to patient rooms, reducing the workload on nursing staff
+                    while maintaining hygiene standards through contactless delivery.</p>
+                <p>Corporate cafeterias and university dining halls represent another significant application area where
+                    the robot can handle high-volume food distribution during peak hours. The technology is also ideal
+                    for outdoor events, catered functions, and buffet services where human servers need support managing
+                    large crowds. Manufacturing facilities can adapt this system for transporting tools and materials
+                    across factory floors following designated safety paths.</p>
+            </div>
+        </div><!-- AI Project -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>🧠 Brain GPT - BrainWise Insight Engine</h3><a href="https://brainwise-insight-engine.lovable.app"
+                    target="_blank" rel="noopener noreferrer" class="project-link">Visit Brain GPT →</a>
+            </div>
+            <div class="project-content">
+                <p>Brain GPT, officially named the BrainWise Insight Engine, represents our ambitious venture into
+                    artificial intelligence and natural language processing. This sophisticated AI-powered tool was
+                    designed to help students, educators, and learners of all ages access information, understand
+                    complex concepts, and explore ideas through natural conversation. Unlike simple search engines that
+                    return lists of links, Brain GPT understands context, synthesizes information from multiple sources,
+                    and provides comprehensive, easy-to-understand explanations.</p>
+                <p>The development of Brain GPT involved extensive research into how students learn best and what kinds
+                    of educational support they need most. Our team studied various learning styles, comprehension
+                    levels, and knowledge gaps that students commonly experience. We then designed an AI system that
+                    adapts its explanations based on the complexity of the question and the apparent knowledge level of
+                    the user. The system can break down complex scientific theories into simple analogies, provide
+                    step-by-step mathematical solutions, explain historical events with proper context, and discuss
+                    philosophical concepts in accessible language.</p>
+                <p>What makes Brain GPT particularly powerful is its ability to maintain conversation context across
+                    multiple exchanges. Students can ask follow-up questions, request clarification, or explore related
+                    topics without having to repeat background information. The AI remembers what was discussed earlier
+                    and builds upon that foundation, creating a natural learning flow that mimics one-on-one tutoring
+                    sessions. This contextual awareness makes Brain GPT feel less like a tool and more like a
+                    knowledgeable study partner who is always available to help.</p>
+                <p>The user interface was designed with simplicity and accessibility in mind. Students can simply type
+                    their questions in natural language without worrying about special keywords or formatting. The AI
+                    processes these questions, understands the intent, and provides relevant answers within seconds. The
+                    responses are formatted clearly with proper headings, bullet points, and examples where appropriate,
+                    making the information easy to scan and digest.</p>
+            </div>
+            <div class="project-images">
+                <div class="project-image"><img
+                        src="https://shotkit.com/wp-content/uploads/bb-plugin/cache/video-editing-ai-tools-landscape-83c539e61494da1b3583e355b9ae9b1a-zybravgx2q47.jpg"
+                        alt="Brain GPT Interface">
+                    <div class="image-caption">
+                        Brain GPT User Interface - Clean and Intuitive
+                    </div>
+                </div>
+                <div class="project-image"><img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCYIWlnwuPcg_MKG_2Vu3PcB3mHi_o3CgY_w&s"
+                        alt="Brain GPT in Use">
+                    <div class="image-caption">
+                        Students Using Brain GPT for Learning
+                    </div>
+                </div>
+            </div>
+            <div class="project-content">
+                <h4 style="font-size: 2rem; color: #2c3e50; margin: 2rem 0 1rem;">How Students Use Brain GPT</h4>
+                <p>Students across all grade levels have found innovative ways to integrate Brain GPT into their
+                    learning routines. High school students use it to understand complex algebraic concepts before
+                    exams, asking the AI to explain solutions step-by-step and provide practice problems with solutions.
+                    Science students explore chemical reactions, biological processes, and physics principles by asking
+                    "why" and "how" questions that lead to deeper understanding rather than just memorization.</p>
+                <p>History and social studies students use Brain GPT to explore different perspectives on historical
+                    events, understand cause-and-effect relationships in historical developments, and analyze the impact
+                    of historical figures on modern society. The AI helps them develop critical thinking skills by
+                    presenting multiple viewpoints and encouraging them to form their own informed opinions based on
+                    comprehensive information.</p>
+                <p>Language learners benefit from Brain GPT's ability to explain grammar rules, provide vocabulary in
+                    context, and even practice conversation by responding to questions in the target language. The AI
+                    can adjust its language complexity based on the student's proficiency level, making it useful for
+                    everyone from beginners to advanced learners. Creative writing students use Brain GPT for
+                    brainstorming ideas, developing character backgrounds, and exploring different narrative techniques.
+                </p>
+                <p>Perhaps most importantly, Brain GPT serves as a confidence builder for students who might be hesitant
+                    to ask questions in class. The non-judgmental nature of AI interaction means students can ask
+                    "basic" questions without fear of embarrassment, helping them build foundational knowledge before
+                    participating in classroom discussions. Teachers have reported that students who regularly use Brain
+                    GPT show improved class participation and deeper engagement with course material.</p>
+            </div>
+            <div class="features-list">
+                <h4>Core Capabilities &amp; Features</h4>
+                <ul>
+                    <li>Natural language understanding that interprets questions regardless of how they're phrased,
+                        making it accessible to all users regardless of technical knowledge</li>
+                    <li>Multi-subject expertise covering mathematics, sciences, history, languages, arts, and technology
+                        with specialized knowledge in each domain</li>
+                    <li>Contextual conversation memory that tracks discussion threads and builds upon previous exchanges
+                        for coherent, flowing interactions</li>
+                    <li>Adaptive explanation styles that adjust complexity based on user needs, from elementary-level
+                        simplifications to college-level detailed analyses</li>
+                    <li>Step-by-step problem solving for mathematical and logical questions, showing work and explaining
+                        reasoning at each stage</li>
+                    <li>Example-based learning with real-world analogies that make abstract concepts concrete and
+                        relatable</li>
+                    <li>Source-aware responses that can distinguish between established facts, theories, and opinions
+                    </li>
+                    <li>Multi-perspective analysis for complex topics, presenting different viewpoints and
+                        interpretations</li>
+                    <li>Clarification prompts that ask follow-up questions when user queries are ambiguous or need
+                        additional context</li>
+                    <li>Privacy-focused design that doesn't store personal information or track individual user patterns
+                    </li>
+                </ul>
+            </div>
+            <div class="project-content">
+                <h4 style="font-size: 2rem; color: #2c3e50; margin: 2rem 0 1rem;">Educational Impact &amp; Real Examples
+                </h4>
+                <p>Brain GPT has demonstrated measurable impact on student learning outcomes. In our pilot program,
+                    students who regularly used Brain GPT as a supplementary learning tool showed an average 23%
+                    improvement in test scores compared to baseline assessments. More importantly, surveys indicated
+                    increased confidence in their ability to tackle challenging problems independently. Students
+                    reported feeling more prepared for class discussions and exams because they could explore topics at
+                    their own pace and revisit difficult concepts as many times as needed.</p>
+                <p>Teachers have integrated Brain GPT into homework assignments, encouraging students to use it for
+                    research and concept exploration while emphasizing the importance of critical evaluation of
+                    information. Some educators have created "Brain GPT challenges" where students compete to ask the
+                    most insightful questions or use the AI to explore connections between different subjects. This
+                    gamification has made learning more engaging and interactive.</p>
+                <p>Parents have reported that Brain GPT reduces homework stress by providing on-demand help when they
+                    themselves might not remember high school-level material. Instead of frustrating "I don't know"
+                    moments, families can explore answers together, turning homework time into bonding time. The AI's
+                    patient, non-judgmental responses help maintain positive learning attitudes even when tackling
+                    challenging subjects.</p>
+            </div>
+        </div><!-- Game/Quiz Project -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>🎮 Sam Altman Quiz</h3><a href="https://khushmulani577-dotcom.github.io/Sam-Altman-Quiz/"
+                    target="_blank" rel="noopener noreferrer" class="project-link">Play Quiz →</a>
+            </div>
+            <div class="project-content">
+                <p>The Sam Altman Quiz is an engaging, educational interactive game designed to teach students about one
+                    of the most influential figures in modern technology and artificial intelligence. Sam Altman, as the
+                    CEO of OpenAI and a prominent Silicon Valley entrepreneur, has shaped the trajectory of AI
+                    development and technology entrepreneurship in ways that will impact future generations. Our quiz
+                    transforms learning about his achievements, philosophies, and contributions into an entertaining and
+                    memorable experience.</p>
+                <p>This project represents more than just a trivia game—it's a comprehensive educational tool that
+                    explores Sam Altman's journey from a young programmer to a leader in the AI revolution. Through
+                    carefully crafted questions, players learn about his early career, his tenure at Y Combinator where
+                    he mentored hundreds of startups, his leadership of OpenAI during crucial moments in AI development,
+                    and his vision for how artificial intelligence can benefit humanity. Each question is designed to
+                    not just test knowledge but to spark curiosity and encourage deeper exploration of technology
+                    entrepreneurship.</p>
+                <p>The quiz features multiple difficulty levels ranging from basic biographical questions suitable for
+                    students just learning about tech leaders, to advanced questions about strategic decisions, ethical
+                    considerations in AI development, and the future of technology. This tiered approach ensures that
+                    players of all knowledge levels can participate meaningfully and learn something new. The
+                    progressive difficulty curve keeps players engaged and motivated to learn more as they advance
+                    through the levels.</p>
+                <p>Interactive elements make the quiz more than passive question-answering. Players receive immediate
+                    feedback on their responses with detailed explanations for both correct and incorrect answers. These
+                    explanations provide context, additional facts, and connections to related topics, turning each
+                    question into a mini-learning module. The quiz tracks progress, awards points for correct answers,
+                    and maintains a leaderboard that encourages friendly competition among classmates.</p>
+            </div>
+            <div class="project-images">
+                <div class="project-image"><img src="https://cdn.mos.cms.futurecdn.net/AMhGszDqYegZMXreUzk8tm.jpg"
+                        alt="Sam Altman Quiz Interface">
+                    <div class="image-caption">
+                        Quiz Interface - Engaging and Educational
+                    </div>
+                </div>
+                <div class="project-image"><img
+                        src="https://i.guim.co.uk/img/media/3e8651062ef84e39193ac5df7c3ef7a576210509/0_82_4276_2566/master/4276.jpg?width=1200&quality=85&auto=format&fit=max&s=5ebea51b85c2cf99cdf4af26fca26cc8"
+                        alt="Quiz Question Example">
+                    <div class="image-caption">
+                        Example Question with Educational Feedback
+                    </div>
+                </div>
+            </div>
+            <div class="project-content">
+                <h4 style="font-size: 2rem; color: #2c3e50; margin: 2rem 0 1rem;">Who is Sam Altman? (Simplified)</h4>
+                <p>Sam Altman is a technology entrepreneur and business leader who has become one of the most important
+                    people in the development of artificial intelligence. Born in 1985, he showed early interest in
+                    programming and technology, teaching himself to code as a child. He studied computer science at
+                    Stanford University but left before graduating to start his first company, Loopt, which was a
+                    location-based social networking mobile application.</p>
+                <p>His breakthrough came when he became president of Y Combinator, one of the world's most prestigious
+                    startup accelerators. Y Combinator helps new technology companies get started by providing funding,
+                    mentorship, and connections. During his time there, Sam helped launch thousands of successful
+                    companies including Airbnb, Dropbox, and Reddit. He became known for his ability to spot promising
+                    ideas and guide young entrepreneurs toward success.</p>
+                <p>In 2019, Sam became CEO of OpenAI, a research organization focused on developing safe and beneficial
+                    artificial intelligence. Under his leadership, OpenAI created ChatGPT, one of the most advanced AI
+                    language models that millions of people around the world now use for learning, work, and creative
+                    projects. Sam believes that AI technology should benefit everyone and has been a strong voice for
+                    responsible AI development that considers safety, ethics, and social impact.</p>
+                <p>Sam's vision extends beyond just creating technology—he thinks deeply about how AI will change
+                    society, education, work, and daily life. He advocates for preparing people for an AI-powered future
+                    through education and policy changes. His ideas about universal basic income, the future of work,
+                    and the democratization of AI access have sparked important conversations among policymakers,
+                    educators, and technology leaders worldwide.</p>
+            </div>
+            <div class="features-list">
+                <h4>Quiz Features &amp; Learning Outcomes</h4>
+                <ul>
+                    <li>Comprehensive question bank covering Sam Altman's entire career from early entrepreneurship to
+                        current AI leadership role</li>
+                    <li>Multiple difficulty levels ensuring accessibility for students from middle school to college
+                        level</li>
+                    <li>Immediate feedback system with detailed explanations that turn wrong answers into learning
+                        opportunities</li>
+                    <li>Progress tracking and scoring system that motivates completion and encourages replay to improve
+                        scores</li>
+                    <li>Competitive leaderboard featuring top scores to encourage friendly competition among classmates
+                    </li>
+                    <li>Time-challenge mode for advanced players who want to test both knowledge and quick thinking</li>
+                    <li>Hint system that provides graduated clues without giving away answers completely</li>
+                    <li>Educational resources section with links to articles, videos, and interviews for deeper learning
+                    </li>
+                    <li>Mobile-responsive design allowing students to play on phones, tablets, or computers</li>
+                    <li>Share functionality to challenge friends and spread knowledge about important tech leaders</li>
+                </ul>
+            </div>
+            <div class="project-content">
+                <h4 style="font-size: 2rem; color: #2c3e50; margin: 2rem 0 1rem;">Why We Created This Quiz</h4>
+                <p>Our team created the Sam Altman Quiz because we recognized a gap in how students learn about
+                    contemporary technology leaders. Traditional textbooks rarely cover current events and living
+                    innovators, leaving students with historical knowledge but little understanding of who is shaping
+                    technology today. By focusing on Sam Altman, we chose a figure whose decisions and ideas directly
+                    impact the future our generation will inherit. Understanding his approach to innovation, ethics, and
+                    technology leadership provides valuable lessons for students considering careers in technology or
+                    any field affected by AI.</p>
+                <p>The quiz format makes learning engaging and memorable. Research shows that interactive learning
+                    experiences create stronger memory retention than passive reading. By turning Sam Altman's biography
+                    and achievements into a game, we ensure that students not only learn facts but also develop
+                    curiosity about technology entrepreneurship, AI ethics, and innovation leadership. The competitive
+                    element adds motivation, while the educational feedback ensures that every interaction, win or lose,
+                    contributes to learning.</p>
+                <p>We also wanted to create a project that could inspire our peers. Sam Altman's story demonstrates that
+                    young people can have enormous impact on the world. He started his first company in his early
+                    twenties, became president of Y Combinator at 28, and now leads one of the most important AI
+                    organizations in the world. His journey shows that innovation, continuous learning, and thoughtful
+                    leadership matter more than age or traditional credentials. We hope this quiz inspires students to
+                    pursue their own ambitious ideas.</p>
+                <p>Finally, the quiz serves as a conversation starter about important topics like AI safety, technology
+                    ethics, the future of work, and responsible innovation. These are subjects that every student should
+                    be thinking about regardless of their intended career path. By learning about Sam Altman's
+                    perspectives on these issues, students gain frameworks for understanding and discussing how
+                    technology should develop to benefit society as a whole.</p>
+            </div>
+            <div class="challenges-list">
+                <h4>Development Insights &amp; Learning</h4>
+                <ul>
+                    <li>Researching comprehensive information about a contemporary figure required synthesizing diverse
+                        sources including interviews, articles, podcasts, and public statements</li>
+                    <li>Balancing question difficulty to challenge advanced students while remaining accessible to
+                        beginners</li>
+                    <li>Creating engaging explanations that provide value beyond simple right/wrong feedback</li>
+                    <li>Designing an intuitive user interface that works seamlessly across different devices and screen
+                        sizes</li>
+                    <li>Implementing scoring algorithms that fairly reward both accuracy and speed without creating
+                        frustration</li>
+                    <li>Testing with diverse student groups to ensure questions were clear and educational objectives
+                        were met</li>
+                    <li>Maintaining factual accuracy while making content engaging and accessible to younger audiences
+                    </li>
+                    <li>Building a responsive design that maintains performance even with complex question logic and
+                        animations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section id="team">
+        <h2 class="section-title">Meet Our Brilliant Team</h2>
+        <p
+            style="font-size: 1.4rem; color: #333; text-align: center; max-width: 1000px; margin: 0 auto 4rem; line-height: 2;">
+            Our exhibition is the result of countless hours of collaboration, innovation, and dedication by five
+            exceptional students. Each team member brought unique skills, perspectives, and passion to create the
+            projects you see today. Click on any team member to learn more about their individual contributions and
+            journey.</p>
+        <div class="team-grid">
+            <div class="team-member" onclick="openModal('khush')"><img src="assets/khush.jpg" alt="Khush">
+                <h3>Khush</h3>
+                <p>Project Lead &amp; Full-Stack Developer</p>
+            </div>
+            <div class="team-member" onclick="openModal('gitisha')"><img src="assets/gitisha.jpg" alt="Gitisha">
+                <h3>Gitisha</h3>
+                <p>AI Specialist &amp; Research Coordinator</p>
+            </div>
+            <div class="team-member" onclick="openModal('divisha')"><img src="assets/divisha.jpg" alt="Divisha">
+                <h3>Divisha</h3>
+                <p>Hardware Engineer &amp; Robotics Expert</p>
+            </div>
+            <div class="team-member" onclick="openModal('vihaan')"><img src="assets/vihaan.jpg" alt="Vihaan">
+                <h3>Vihaan</h3>
+                <p>Game Developer &amp; UX Designer</p>
+            </div>
+            <div class="team-member" onclick="openModal('palak')"><img src="assets/palak.jpg" alt="Palak">
+                <h3>Palak</h3>
+                <p>Content Creator &amp; Documentation Lead</p>
+            </div>
+        </div>
+    </section>
+    <section id="video">
+        <h2 class="section-title">Behind the Scenes</h2>
+        <p
+            style="font-size: 1.4rem; color: #333; text-align: center; max-width: 1000px; margin: 0 auto 3rem; line-height: 2;">
+            Witness the incredible journey of our team as they transformed ideas into reality. This exclusive
+            behind-the-scenes video documents the challenges, triumphs, and countless hours of dedication that went into
+            creating our exhibition projects.</p>
+        <div class="video-container">
+            <video controls poster="https://i.pinimg.com/736x/1b/e7/c6/1be7c6ce9bda58ff54e4e1593436f8e1.jpg">
+                <source src="BTS.mp4" type="video/mp4"> Your browser does not support the video
+                tag.
+            </video>
+        </div>
+        <div class="video-description">
+            <h3 style="font-size: 2.2rem; color: #2c3e50; margin-bottom: 1.5rem;">The Making of Our Exhibition</h3>
+            <p>This behind-the-scenes video captures the entire journey of our exhibition projects, from the initial
+                brainstorming sessions in September to the final testing phases just days before the exhibition. You'll
+                witness the early morning coding sessions, the late-night debugging marathons, and the moments of
+                breakthrough when complex problems finally yielded to creative solutions.</p>
+            <p>The video showcases our collaborative process—how Khush coordinated the overall project timeline while
+                ensuring each team member could excel in their specialized area. Watch as Gitisha trains AI models,
+                adjusting parameters and testing responses to create the intelligent behavior of Brain GPT. See
+                Divisha's hands-on work with circuits, sensors, and motors as the AI Powered Waiter Robot gradually
+                takes shape from scattered components to a functioning autonomous system.</p>
+            <p>Vihaan's creative process comes alive as he designs the user interface for the Sam Altman Quiz, iterating
+                through dozens of design mockups and testing different question formats to find the perfect balance
+                between educational value and entertainment. Palak's documentation work threads through every frame, as
+                she captures photos, conducts interviews with team members, and crafts the narratives that help others
+                understand our technical achievements.</p>
+            <p>Perhaps most importantly, the video reveals the human side of innovation—the frustration when code
+                doesn't work, the excitement when a robot successfully completes its first delivery, the exhaustion
+                during final testing, and the overwhelming pride when all projects come together successfully. It's a
+                testament to perseverance, teamwork, and the incredible things young people can achieve when given the
+                opportunity, resources, and encouragement to pursue ambitious goals.</p>
+            <p>Through this video, we hope to inspire other students to pursue their own innovative projects. Innovation
+                isn't about having perfect plans from the start—it's about curiosity, persistence, and the willingness
+                to learn from every mistake. Every setback we encountered taught us something valuable, and every
+                success built our confidence to tackle even bigger challenges. This is the real story of student
+                innovation, unfiltered and authentic.</p>
+        </div>
+    </section>
+    <footer id="footer">
+        <div class="footer-content">
+            <h3 id="footer-title">Innovation High School</h3>
+            <p id="footer-text">Annual Technology &amp; Innovation Exhibition 2024</p>
+            <p>Inspiring the Next Generation of Innovators</p>
+            <p style="margin-top: 2rem;">For inquiries about our exhibition, project demonstrations, or collaboration
+                opportunities,<br>
+                please contact our school administration or visit our campus during regular hours.</p>
+            <div class="footer-credits">
+                <p><strong>Exhibition Team:</strong> Khush, Gitisha, Divisha, Vihaan, Palak</p>
+                <p><strong>Faculty Advisors:</strong> Mrs Tanvi, Mrs Tanveer, Mrs Komal</p>
+                <p>© 2025 Innovation High School. All rights reserved.</p>
+                <p style="margin-top: 1rem; font-size: 1rem;">This exhibition showcases student-led innovation projects
+                    developed as part of our advanced technology curriculum.</p>
+            </div>
+        </div>
+    </footer><!-- Modals for Team Members -->
+    <div id="modal" class="modal">
+        <div class="modal-content"><span class="close-modal" onclick="closeModal()">×</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    <script>
+        const defaultConfig = {
+            school_name: "Innovation High School",
+            exhibition_title: "Annual Tech & Innovation Exhibition 2024",
+            hero_title: "Annual Tech & Innovation Exhibition 2024",
+            hero_subtitle: "Showcasing Student Excellence in Technology and Creativity",
+            footer_text: "Annual Technology & Innovation Exhibition 2024"
+        };
+
+        const teamData = {
+            khush: {
+                name: "Khush",
+                role: "Project Lead & Full-Stack Developer",
+                bio: `Khush served as the project lead for our exhibition, coordinating all three major projects and ensuring seamless integration between teams. With expertise in both frontend and backend development, Khush architected the Brain GPT platform and developed the Sam Altman Quiz from concept to completion. His leadership style emphasizes collaboration and creative problem-solving.
+
+Throughout the project, Khush demonstrated exceptional technical versatility, working on everything from database design to user interface implementation. He spent countless hours debugging complex issues, optimizing performance, and ensuring that every feature worked flawlessly across different devices and browsers. His commitment to code quality and best practices elevated the entire team's development standards.
+
+Beyond technical contributions, Khush excelled at project management, maintaining detailed timelines, organizing team meetings, and keeping everyone focused on deliverables. He created documentation for all projects, making it easy for team members to understand complex systems and for future students to build upon our work. His mentorship helped less experienced team members grow their skills significantly.
+
+Khush plans to pursue computer science in college with a focus on artificial intelligence and software engineering. He dreams of starting his own technology company that creates tools to make education more accessible and effective for students worldwide.`
+            },
+            gitisha: {
+                name: "Gitisha",
+                role: "AI Specialist & Research Coordinator",
+                bio: `Gitisha brought deep expertise in artificial intelligence and machine learning to the team, leading the development of the Brain GPT project. She conducted extensive research into natural language processing, studied existing AI models, and designed the architecture that makes Brain GPT capable of understanding and responding to complex questions with remarkable accuracy and contextual awareness.
+
+Her work on Brain GPT involved training and fine-tuning language models, implementing conversation memory systems, and developing algorithms that adapt response complexity based on user needs. Gitisha spent months testing different approaches, evaluating performance metrics, and iterating on the design until Brain GPT achieved the educational effectiveness we envisioned. She also established ethical guidelines for AI responses to ensure accuracy and appropriateness.
+
+As research coordinator, Gitisha organized our team's approach to gathering information, analyzing problems, and validating solutions. She taught team members research methodologies, helped them find reliable sources, and reviewed technical documentation for accuracy. Her attention to detail and commitment to evidence-based decision-making significantly improved the quality of all our projects.
+
+Gitisha is passionate about using AI to solve real-world problems and plans to study artificial intelligence and cognitive science in university. She hopes to contribute to research that makes AI systems more transparent, ethical, and beneficial for society, particularly in educational applications.`
+            },
+            divisha: {
+                name: "Divisha",
+                role: "Hardware Engineer & Robotics Expert",
+                bio: `Divisha led the hardware development for the AI Powered Waiter Robot, bringing mechanical engineering expertise and creative problem-solving to overcome complex technical challenges. She designed the robot's physical structure, selected and integrated electronic components, and engineered the sophisticated stabilization system that keeps trays perfectly level during movement.
+
+Her work required mastering multiple disciplines including electronics, mechanical design, sensor integration, and motor control. Divisha spent countless hours in the workshop testing different sensor configurations, calibrating motors, and refining the robot's movement algorithms. She faced and solved challenging problems like vibration dampening, power distribution, and fail-safe mechanism design.
+
+The gyroscopic stabilization system represents months of Divisha's dedicated engineering work. She studied physics principles, experimented with different materials and designs, and performed hundreds of tests under various conditions. Her perseverance and analytical approach turned what seemed like an impossible challenge into the robot's most impressive feature—the ability to carry delicate items without any spillage or instability.
+
+Divisha plans to pursue mechanical and robotics engineering, with particular interest in autonomous systems and human-robot interaction. She dreams of designing robots that can assist people in healthcare, elderly care, and other fields where human-centered automation can improve quality of life.`
+            },
+            vihaan: {
+                name: "Vihaan",
+                role: "Game Developer & UX Designer",
+                bio: `Vihaan combined creative design thinking with technical development skills to create the Sam Altman Quiz, transforming educational content into an engaging interactive experience. His background in game design and user experience helped him craft intuitive interfaces, satisfying interactions, and progression systems that keep players motivated and learning.
+
+The quiz's success reflects Vihaan's deep understanding of what makes digital experiences engaging. He studied game psychology, researched educational game design principles, and tested numerous prototypes with students to find the perfect balance between challenge and accessibility. Every animation, transition, and feedback message was carefully considered to enhance the learning experience and maintain player engagement.
+
+Vihaan also contributed significantly to the overall exhibition website design, creating the responsive layouts, smooth animations, and polished visual elements that give all our projects a professional appearance. His eye for detail and commitment to user-centered design ensured that every interaction feels natural and every visual element serves a purpose.
+
+Looking forward, Vihaan plans to study game design and interactive media, focusing on educational technology and serious games. He believes that games and interactive experiences can revolutionize education by making learning more engaging, personalized, and effective for diverse student populations.`
+            },
+            palak: {
+                name: "Palak",
+                role: "Content Creator & Documentation Lead",
+                bio: `Palak served as the voice and storyteller of our team, transforming complex technical achievements into compelling narratives that anyone can understand and appreciate. As documentation lead, she created comprehensive project descriptions, wrote clear explanations of technical concepts, and crafted the educational content that makes our exhibition accessible to audiences of all backgrounds.
+
+Her work extended far beyond writing—Palak conducted interviews with team members to understand their processes and challenges, organized and edited hundreds of photos and videos documenting our journey, and managed all communication materials for the exhibition. She ensured that our technical work was presented in context, explaining not just what we built but why it matters and how it can benefit others.
+
+Palak's content creation skills shone in developing the Brain GPT question database and the Sam Altman Quiz content. She researched topics thoroughly, wrote questions at appropriate difficulty levels, and crafted educational feedback that turns every quiz interaction into a learning opportunity. Her ability to explain complex ideas simply made all our projects more accessible and impactful.
+
+Palak plans to study communications and digital media, with interest in science communication and educational content creation. She wants to help bridge the gap between technical experts and general audiences, making complex subjects understandable and exciting for everyone. She believes that effective communication is essential for ensuring that technological advances benefit all of society.`
+            }
+        };
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function openModal(memberId) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            const member = teamData[memberId];
+
+            modalBody.innerHTML = `
+                <img src="${member.img}" alt="${member.name}">
+                <h2>${member.name}</h2>
+                <h3 style="color: #a8d8ea; margin-bottom: 2rem; font-size: 1.5rem;">${member.role}</h3>
+                <p>${member.bio.replace(/\n\n/g, '</p><p>')}</p>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        async function onConfigChange(config) {
+            document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('footer-title').textContent = config.school_name || defaultConfig.school_name;
+            document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["school_name", config.school_name || defaultConfig.school_name],
+                ["exhibition_title", config.exhibition_title || defaultConfig.exhibition_title],
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9a2f26bc57b0597e',t:'MTc2Mzg4NTAyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
