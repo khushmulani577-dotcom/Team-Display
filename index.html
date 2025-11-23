@@ -1,9 +1,25 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        }
+        }
+    </script>
+    <script>
+        function updateHeaderHeightVar() {
+            const h = document.querySelector('header');
+            if (!h) return;
+            const height = h.offsetHeight;
+            document.documentElement.style.setProperty('--header-height', height + 'px');
+        }
+        window.addEventListener('load', updateHeaderHeightVar);
+        window.addEventListener('resize', updateHeaderHeightVar);
+        (function () {
+            const headerEl = document.querySelector('header');
+            if (headerEl) {
+                new MutationObserver(updateHeaderHeightVar).observe(headerEl, { childList: true, subtree: true, attributes: true });
+            }
+        })();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9a2f26bc57b0597e',t:'MTc2Mzg4NTAyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
     <title>School Exhibition 2025</title>
     <style>
         * {
@@ -594,6 +610,46 @@
             .modal-content {
                 margin: 10% 5%;
                 padding: 2rem;
+            }
+        }
+
+        :root {
+            --header-height: 96px;
+        }
+
+        /* Ensure sections scroll into view below the sticky header */
+        section, .hero {
+            scroll-margin-top: var(--header-height);
+        }
+
+        /* Extra mobile tweaks for small phones */
+        @media (max-width: 480px) {
+            header {
+                padding: 0.6rem 1rem;
+                border-bottom-width: 2px;
+            }
+
+            .logo-section img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .header-title {
+                font-size: 1.05rem;
+            }
+
+            nav button {
+                padding: 0.45rem 0.7rem;
+                font-size: 1rem;
+                border-radius: 20px;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
             }
         }
     </style>
